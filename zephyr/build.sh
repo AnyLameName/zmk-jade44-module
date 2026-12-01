@@ -4,7 +4,7 @@ set -euo pipefail
 # --- Configuration ---
 ZMK_DIR="$HOME/src/zmk"
 VENV_WEST="$ZMK_DIR/.venv/bin/west" # Adjust if your .venv is in ~/src/.venv
-BOARD="nice_nano_v2"
+BOARD="nice_nano//zmk"
 DISPLAY_SHIELD="nice_view_jade44"
 EXTRA_MODULES="$HOME/src/zmk-jade44-module;$HOME/src/nice-view-jade44"
 MOUNT_POINT="/run/media/$USER/NICENANO"

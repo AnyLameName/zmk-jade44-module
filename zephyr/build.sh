@@ -54,14 +54,15 @@ build_half() {
     local uf2_file="$build_dir/zephyr/zmk.uf2"
 
     echo "==> Building $half half..."
+    cd "$ZMK_DIR"
 
     # Force pristine only if requested or if build directory doesn't exist yet
     if [[ -n "$PRISTINE" || ! -d "$build_dir" ]]; then
-        "$WEST_BIN" build -p -s "$ZMK_DIR/app" -d "$build_dir" -b "$BOARD" -- \
+        "$WEST_BIN" build -p -s "app" -d "$build_dir" -b "$BOARD" -- \
             -DSHIELD="jade44_${half} nice_view_adapter ${DISPLAY_SHIELD}" \
             -DZMK_EXTRA_MODULES="$EXTRA_MODULES"
     else
-        "$WEST_BIN" build -s "$ZMK_DIR/app" -d "$build_dir"
+        "$WEST_BIN" build -s "app" -d "$build_dir"
     fi
 
     echo "==> Done: $uf2_file"
